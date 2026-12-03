@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Todo List Nabilah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fde4ee;--surface:#fff7fa;--ink:#4a1830;--muted:#8a5a70;--line:#f5c6d8;--accent:#d6336c;--accent-ink:#fff;--danger:#b42318;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1019;--surface:#381823;--ink:#fde8f0;--muted:#d9a3b9;--line:#532636;--accent:#ff7aa8;--accent-ink:#3a0f1f;--danger:#fdba74}}
+:root[data-theme="dark"]{--bg:#2a1019;--surface:#381823;--ink:#fde8f0;--muted:#d9a3b9;--line:#532636;--accent:#ff7aa8;--accent-ink:#3a0f1f;--danger:#fdba74}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.count{font-size:.9rem;color:var(--muted);margin:0 0 20px}
+.add{display:flex;gap:8px;margin-bottom:16px}
+input[type=text]{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+input[type=text]::placeholder{color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.9rem}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+li input{width:22px;height:22px;accent-color:var(--accent);flex:none;cursor:pointer}
+li span{flex:1;overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;color:var(--muted)}
+.del{background:none;border:0;color:var(--muted);font-size:1.3rem;line-height:1;padding:4px 8px;border-radius:8px}
+.del:hover{color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:28px 12px;border:1.5px dashed var(--line);border-radius:14px}
+.foot{display:flex;justify-content:flex-end;margin-top:16px}
+.clear{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Todo list Nabilah</h1>
+  <p class="sub" id="tgl"></p>
+  <div class="progress" role="progressbar" aria-label="Kemajuan tugas" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+  <p class="count" id="count"></p>
+  <p class="count" style="margin-top:-12px">Tersimpan otomatis di perangkat ini, tanpa database.</p>
+  <div class="add">
+    <input type="text" id="in" placeholder="Tulis tugas baru" maxlength="140" aria-label="Tugas baru">
+    <button class="btn" id="addBtn" type="button">Tambah</button>
+  </div>
+  <div class="tabs" role="group" aria-label="Filter tugas">
+    <button class="tab" type="button" data-f="all" aria-pressed="true">Semua</button>
+    <button class="tab" type="button" data-f="active" aria-pressed="false">Belum selesai</button>
+    <button class="tab" type="button" data-f="done" aria-pressed="false">Selesai</button>
+  </div>
+  <ul id="list"></ul>
+  <div class="foot"><button class="clear" type="button" id="clear">Hapus yang selesai</button></div>
+</main>
+<script>
+(function(){
+  var KEY="todo-nabila", tasks=[], filter="all";
+  try{var raw=localStorage.getItem(KEY);if(raw){tasks=JSON.parse(raw)||[];}}catch(e){tasks=[];}
+  if(!Array.isArray(tasks))tasks=[];
+  var $=function(id){return document.getElementById(id)};
+  var list=$("list"),input=$("in");
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks));}catch(e){}}
+  try{$("tgl").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){}
+  function render(){
+    var done=tasks.filter(function(t){return t.d}).length,total=tasks.length;
+    var pct=total?Math.round(done/total*100):0;
+    $("bar").style.width=pct+"%";
+    document.querySelector(".progress").setAttribute("aria-valuenow",pct);
+    $("count").textContent=total?(done+" dari "+total+" tugas selesai"):"Belum ada tugas";
+    var shown=tasks.filter(function(t){return filter==="all"||(filter==="done"?t.d:!t.d)});
+    list.innerHTML="";
+    if(!shown.length){
+      var e=document.createElement("li");e.className="empty";e.style.display="block";
+      e.textContent=total?"Tidak ada tugas di daftar ini.":"Tulis tugas pertama di kolom atas.";
+      list.appendChild(e);return;
+    }
+    shown.forEach(function(t){
+      var li=document.createElement("li");if(t.d)li.className="done";
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=t.d;cb.setAttribute("aria-label","Tandai selesai: "+t.t);
+      cb.onchange=function(){t.d=cb.checked;save();render();};
+      var sp=document.createElement("span");sp.textContent=t.t;
+      var x=document.createElement("button");x.className="del";x.type="button";x.textContent="×";x.setAttribute("aria-label","Hapus: "+t.t);
+      x.onclick=function(){tasks=tasks.filter(function(k){return k!==t});save();render();};
+      li.appendChild(cb);li.appendChild(sp);li.appendChild(x);list.appendChild(li);
+    });
+  }
+  function add(){
+    var v=input.value.trim();if(!v)return;
+    tasks.unshift({t:v,d:false});input.value="";save();render();input.focus();
+  }
+  $("addBtn").onclick=add;
+  input.addEventListener("keydown",function(e){if(e.key==="Enter")add();});
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.onclick=function(){
+      filter=b.dataset.f;
+      document.querySelectorAll(".tab").forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});
+      render();
+    };
+  });
+  $("clear").onclick=function(){tasks=tasks.filter(function(t){return !t.d});save();render();};
+  render();
+})();
+</script>
+</body>
+</html>
