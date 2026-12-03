@@ -24,15 +24,21 @@ main{max-width:560px;margin:0 auto;padding:36px 20px 64px}
 .head{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:34px;text-align:center}
 h1{font-family:Pacifico,"Snell Roundhand",cursive;font-size:clamp(2.2rem,9.5vw,3.3rem);line-height:1.2;font-weight:400;color:var(--accent);margin:0;text-shadow:3px 0 0 var(--surface),-3px 0 0 var(--surface),0 3px 0 var(--surface),0 -3px 0 var(--surface),2px 2px 0 var(--surface),-2px -2px 0 var(--surface),2px -2px 0 var(--surface),-2px 2px 0 var(--surface),0 7px 0 var(--cheek)}
 .sub{font-family:Pacifico,cursive;color:var(--accent);margin:0 0 14px;text-align:center;font-size:1.1rem}
-.card{position:relative;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);border:3px solid var(--line);border-radius:36px;padding:46px 22px 24px;box-shadow:0 8px 0 var(--line),0 18px 40px rgba(238,108,154,.2)}
+.card{position:relative;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(6px);border:3px solid var(--line);border-radius:36px;padding:46px 22px 24px;box-shadow:0 8px 0 var(--line),0 18px 40px rgba(238,108,154,.2)}
 .card::before{content:"";position:absolute;inset:8px;border:2px dashed var(--accent);border-radius:28px;opacity:.45;pointer-events:none}
 .bow{position:absolute;left:50%;top:-28px;width:80px;height:auto;transform:translateX(-50%);color:var(--ink);filter:drop-shadow(0 3px 0 rgba(0,0,0,.08))}
 .datebar{justify-content:center}
 .datebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px}
 .datebar input{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:8px 16px;color-scheme:light dark}
 .pill{background:var(--cream);color:var(--muted);border:2px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.9rem}
-.progress{height:12px;background:var(--surface);border:2px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.progress{height:14px;background:var(--surface);border:2px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:20px}
 .progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,var(--accent) 0 10px,var(--cheek) 10px 20px);transition:width .35s ease}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.stat{background:var(--cream);border:2px solid var(--line);border-radius:18px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:1.6rem;line-height:1.15;font-weight:700;color:var(--accent)}
+.stat small{display:block;font-size:.8rem;color:var(--muted)}
+.plabel{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 6px;font-size:.95rem;color:var(--ink)}
+.plabel b{font-size:1.1rem;color:var(--accent)}
 .count{font-size:.9rem;color:var(--muted);margin:0 0 18px}
 .add{display:flex;gap:8px;margin-bottom:16px}
 input[type=text]{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:12px 18px}
@@ -42,6 +48,8 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tab{background:var(--surface);color:var(--muted);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:.9rem}
+.tab em{font-style:normal;display:inline-block;min-width:1.4em;margin-left:4px;padding:0 6px;border-radius:99px;background:var(--cream);color:var(--ink);font-size:.8rem;font-weight:600;text-align:center}
+.tab[aria-pressed="true"] em{background:var(--accent-ink);color:var(--accent)}
 .tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 li{display:flex;align-items:center;gap:12px;background:var(--surface);border:2.5px solid var(--line);border-radius:26px 26px 26px 10px;padding:12px 16px;box-shadow:0 4px 0 var(--line);transition:transform .15s}
@@ -55,9 +63,11 @@ li input{-webkit-appearance:none;appearance:none;width:28px;height:28px;flex:non
 li input::after{content:"\2665";color:var(--accent-ink);font-size:15px;line-height:1;transform:scale(0);transition:transform .15s}
 li input:checked{background:var(--accent)}
 li input:checked::after{transform:scale(1)}
-li span{flex:1;overflow-wrap:anywhere}
-li.done span{text-decoration:line-through;color:var(--muted)}
-.del{background:none;border:0;color:var(--muted);font-size:1.3rem;line-height:1;padding:4px 8px;border-radius:8px}
+li span{flex:1;overflow-wrap:anywhere;font-size:1.05rem;line-height:1.4}
+li.done span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+li.grp{display:block;background:none;border:0;box-shadow:none;border-radius:0;padding:8px 4px 0;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transform:none!important}
+li.grp:hover{transform:none}
+.del{background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;padding:6px 10px;border-radius:10px}
 .del:hover{color:var(--danger)}
 .empty{text-align:center;color:var(--muted);padding:28px 12px;border:2px dashed var(--line);border-radius:22px;box-shadow:none;background:var(--cream);transform:none!important}
 .foot{display:flex;justify-content:flex-end;margin-top:16px}
@@ -101,16 +111,21 @@ main{position:relative;z-index:1}
   <svg class="bow" viewBox="0 0 80 46" aria-hidden="true"><path d="M40 23C30 4 8 2 6 14c-2 13 20 15 34 9z" fill="var(--accent)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 23C50 4 72 2 74 14c2 13-20 15-34 9z" fill="var(--accent)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 23c-7 7-11 15-13 21 6-1 10-4 13-9zM40 23c7 7 11 15 13 21-6-1-10-4-13-9z" fill="var(--cheek)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="23" r="6.5" fill="var(--cheek)" stroke="currentColor" stroke-width="2.5"/></svg>
   <p class="sub" id="tglLabel"></p>
   <div class="datebar"><input type="date" id="tgl" aria-label="Pilih tanggal"><button type="button" class="pill" id="todayBtn">Hari ini</button></div>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><small>Total tugas</small></div>
+    <div class="stat"><b id="sLeft">0</b><small>Belum selesai</small></div>
+    <div class="stat"><b id="sDone">0</b><small>Selesai</small></div>
+  </div>
+  <div class="plabel"><span id="count"></span><b id="pct">0%</b></div>
   <div class="progress" role="progressbar" aria-label="Kemajuan tugas" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
-  <p class="count" id="count"></p>
   <div class="add">
     <input type="text" id="in" placeholder="Tulis tugas baru" maxlength="140" aria-label="Tugas baru">
     <button class="btn" id="addBtn" type="button">Tambah &#9825;</button>
   </div>
   <div class="tabs" role="group" aria-label="Filter tugas">
-    <button class="tab" type="button" data-f="all" aria-pressed="true">Semua</button>
-    <button class="tab" type="button" data-f="active" aria-pressed="false">Belum selesai</button>
-    <button class="tab" type="button" data-f="done" aria-pressed="false">Selesai</button>
+    <button class="tab" type="button" data-f="all" aria-pressed="true">Semua<em id="nAll">0</em></button>
+    <button class="tab" type="button" data-f="active" aria-pressed="false">Belum selesai<em id="nActive">0</em></button>
+    <button class="tab" type="button" data-f="done" aria-pressed="false">Selesai<em id="nDone">0</em></button>
   </div>
   <ul id="list"></ul>
   <div class="foot"><button class="clear" type="button" id="clear">Hapus yang selesai</button></div>
@@ -136,28 +151,39 @@ main{position:relative;z-index:1}
   dp.addEventListener("change",function(){go(dp.value);});
   $("todayBtn").onclick=function(){dp.value=today;go(today);};
   label();
+  function row(t){
+    var li=document.createElement("li");if(t.d)li.className="done";if(t===fresh){li.classList.add("pop");fresh=null;}
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=t.d;cb.setAttribute("aria-label","Tandai selesai: "+t.t);
+    cb.onchange=function(){t.d=cb.checked;save();render();};
+    var sp=document.createElement("span");sp.textContent=t.t;
+    var x=document.createElement("button");x.className="del";x.type="button";x.textContent="×";x.setAttribute("aria-label","Hapus: "+t.t);
+    x.onclick=function(){tasks=tasks.filter(function(k){return k!==t});save();render();};
+    li.appendChild(cb);li.appendChild(sp);li.appendChild(x);return li;
+  }
+  function head(txt){var h=document.createElement("li");h.className="grp";h.textContent=txt;return h;}
   function render(){
-    var done=tasks.filter(function(t){return t.d}).length,total=tasks.length;
-    var pct=total?Math.round(done/total*100):0;
+    var total=tasks.length,doneN=tasks.filter(function(t){return t.d}).length,left=total-doneN;
+    var pct=total?Math.round(doneN/total*100):0;
     $("bar").style.width=pct+"%";
     document.querySelector(".progress").setAttribute("aria-valuenow",pct);
-    $("count").textContent=total?(done+" dari "+total+" tugas selesai"):"Belum ada tugas";
-    var shown=tasks.filter(function(t){return filter==="all"||(filter==="done"?t.d:!t.d)});
+    $("pct").textContent=pct+"%";
+    $("count").textContent=total?(doneN+" dari "+total+" tugas selesai"):"Belum ada tugas";
+    $("sTotal").textContent=total;$("sLeft").textContent=left;$("sDone").textContent=doneN;
+    $("nAll").textContent=total;$("nActive").textContent=left;$("nDone").textContent=doneN;
+    var act=tasks.filter(function(t){return !t.d}),dn=tasks.filter(function(t){return t.d});
     list.innerHTML="";
+    var shown=filter==="active"?act:filter==="done"?dn:act.concat(dn);
     if(!shown.length){
       var e=document.createElement("li");e.className="empty";e.style.display="block";
-      e.textContent=total?"Tidak ada tugas di daftar ini.":"Tulis tugas pertama di kolom atas.";
+      e.textContent=!total?"Tulis tugas pertama di kolom atas.":filter==="active"?"Semua tugas sudah selesai. Hebat!":"Belum ada tugas yang selesai.";
       list.appendChild(e);return;
     }
-    shown.forEach(function(t){
-      var li=document.createElement("li");if(t.d)li.className="done";if(t===fresh){li.classList.add("pop");fresh=null;}
-      var cb=document.createElement("input");cb.type="checkbox";cb.checked=t.d;cb.setAttribute("aria-label","Tandai selesai: "+t.t);
-      cb.onchange=function(){t.d=cb.checked;save();render();};
-      var sp=document.createElement("span");sp.textContent=t.t;
-      var x=document.createElement("button");x.className="del";x.type="button";x.textContent="×";x.setAttribute("aria-label","Hapus: "+t.t);
-      x.onclick=function(){tasks=tasks.filter(function(k){return k!==t});save();render();};
-      li.appendChild(cb);li.appendChild(sp);li.appendChild(x);list.appendChild(li);
-    });
+    if(filter==="all"&&act.length&&dn.length){
+      list.appendChild(head("Belum selesai ("+act.length+")"));act.forEach(function(t){list.appendChild(row(t));});
+      list.appendChild(head("Selesai ("+dn.length+")"));dn.forEach(function(t){list.appendChild(row(t));});
+    }else{
+      shown.forEach(function(t){list.appendChild(row(t));});
+    }
   }
   function add(){
     var v=input.value.trim();if(!v)return;
