@@ -135,9 +135,17 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
 @media (max-width:520px){.logo{width:136px;height:136px}h1{font-size:clamp(1.5rem,7.5vw,1.9rem)}}
 @media (max-width:760px){.f,.f.x,.f:nth-child(3n){display:block}.f{--k:.66;opacity:.85;border-width:3px}}
 @media (max-width:360px){.f{--k:.56}}
-.card{background:color-mix(in srgb,var(--surface) 58%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
+.card{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
 .f.m{opacity:.9}
-.sub,.count,.plabel{text-shadow:0 1px 0 color-mix(in srgb,var(--surface) 90%,transparent),0 0 6px color-mix(in srgb,var(--surface) 80%,transparent)}
+@media (max-width:760px){.f:nth-child(4n){display:none}}
+.pin{background:none;border:0;color:var(--muted);padding:0;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px;opacity:.75;flex:none}
+.pin svg{display:block;transform:rotate(35deg);transition:transform .15s}
+.pin.on{color:var(--accent);opacity:1}
+.pin.on svg{transform:rotate(0)}
+li.pinned{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+li.pinned.done{background:var(--cream)}
+li.grp.pg{color:var(--accent)}
+@media (max-width:520px){.pin{min-width:38px;min-height:44px;margin:-6px 0}.del{min-width:38px}li{padding-right:6px}}
 </style>
 </head>
 <body>
@@ -162,18 +170,9 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
   <img class="f" src="images/download.jpeg" alt="" style="--x:71%;--y:89%;--s:80;--dx:18px;--dy:-16px;--r:-6deg;--t:10s;--d:-5s">
   <img class="f x" src="images/sanrio%20hello%20kitty%20icon.jpeg" alt="" style="--x:26%;--y:34%;--s:54;--dx:12px;--dy:16px;--r:9deg;--t:7s;--d:-2s">
   <img class="f x" src="images/download%20(1).jpeg" alt="" style="--x:72%;--y:46%;--s:56;--dx:-12px;--dy:18px;--r:-8deg;--t:8s;--d:-4s">
-  <img class="f m" src="images/download%20(1).jpeg" alt="" style="--x:22%;--y:16%;--s:90;--dx:22px;--dy:-26px;--r:-9deg;--t:7s;--d:0s">
-  <img class="f m" src="images/download.jpeg" alt="" style="--x:55%;--y:24%;--s:80;--dx:-25px;--dy:9px;--r:-2deg;--t:8s;--d:-1s">
-  <img class="f m" src="images/hello%20kitty.jpeg" alt="" style="--x:38%;--y:31%;--s:100;--dx:28px;--dy:14px;--r:5deg;--t:9s;--d:-2s">
   <img class="f m" src="images/sanrio%20hello%20kitty%20icon.jpeg" alt="" style="--x:8%;--y:29%;--s:76;--dx:-31px;--dy:-19px;--r:-7deg;--t:10s;--d:-3s">
   <img class="f m" src="images/download%20(1).jpeg" alt="" style="--x:10%;--y:45%;--s:84;--dx:10px;--dy:24px;--r:0deg;--t:11s;--d:-4s">
-  <img class="f m" src="images/download.jpeg" alt="" style="--x:62%;--y:41%;--s:96;--dx:-13px;--dy:29px;--r:7deg;--t:12s;--d:-5s">
-  <img class="f m" src="images/hello%20kitty.jpeg" alt="" style="--x:30%;--y:52%;--s:88;--dx:16px;--dy:-12px;--r:-5deg;--t:7s;--d:-6s">
   <img class="f m" src="images/sanrio%20hello%20kitty%20icon.jpeg" alt="" style="--x:74%;--y:57%;--s:84;--dx:-19px;--dy:17px;--r:2deg;--t:8s;--d:0s">
-  <img class="f m" src="images/download%20(1).jpeg" alt="" style="--x:18%;--y:66%;--s:96;--dx:22px;--dy:22px;--r:9deg;--t:9s;--d:-1s">
-  <img class="f m" src="images/download.jpeg" alt="" style="--x:50%;--y:65%;--s:80;--dx:-25px;--dy:-27px;--r:-3deg;--t:10s;--d:-2s">
-  <img class="f m" src="images/hello%20kitty.jpeg" alt="" style="--x:40%;--y:79%;--s:92;--dx:28px;--dy:10px;--r:4deg;--t:11s;--d:-3s">
-  <img class="f m" src="images/sanrio%20hello%20kitty%20icon.jpeg" alt="" style="--x:68%;--y:75%;--s:86;--dx:-31px;--dy:15px;--r:-8deg;--t:12s;--d:-4s">
   <img class="f m" src="images/download%20(1).jpeg" alt="" style="--x:44%;--y:12%;--s:74;--dx:10px;--dy:-20px;--r:-1deg;--t:7s;--d:-5s">
   <img class="f m" src="images/download.jpeg" alt="" style="--x:76%;--y:36%;--s:78;--dx:-13px;--dy:25px;--r:6deg;--t:8s;--d:-6s">
 </div>
@@ -208,17 +207,19 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
 </main>
 <script>
 (function(){
-  var KEY="todo-nabila", store={}, tasks=[], filter="all", fresh=null;
+  var KEY="todo-nabila", PKEY="todo-nabila-pins", store={}, tasks=[], pins=[], filter="all", fresh=null;
+  var PIN='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>';
   function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x;}
   var today=iso(new Date()), cur=today;
   try{var raw=localStorage.getItem(KEY);if(raw){store=JSON.parse(raw)||{};}}catch(e){store={};}
   if(typeof store!=="object"||store===null)store={};
   if(Array.isArray(store)){var old=store;store={};store[today]=old;}
+  try{var pr=localStorage.getItem(PKEY);if(pr){var pp=JSON.parse(pr);if(Array.isArray(pp))pins=pp.filter(function(t){return t&&typeof t.t==="string";});}}catch(e){pins=[];}
   function load(){var a=store[cur];if(!Array.isArray(a))a=[];store[cur]=a;tasks=a;}
   load();
   var $=function(id){return document.getElementById(id)};
   var list=$("list"),input=$("in");
-  function save(){store[cur]=tasks;try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  function save(){store[cur]=tasks;try{localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem(PKEY,JSON.stringify(pins));}catch(e){}}
   var dp=$("tgl");
   function label(){try{var p=cur.split("-");$("tglLabel").textContent=new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){}}
   function go(d){if(!d)return;cur=d;load();label();render();}
@@ -226,18 +227,28 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
   dp.addEventListener("change",function(){go(dp.value);});
   $("todayBtn").onclick=function(){dp.value=today;go(today);};
   label();
-  function row(t){
-    var li=document.createElement("li");if(t.d)li.className="done";if(t===fresh){li.classList.add("pop");fresh=null;}
-    var cb=document.createElement("input");cb.type="checkbox";cb.checked=t.d;cb.setAttribute("aria-label","Tandai selesai: "+t.t);
+  function row(t,isPin){
+    var li=document.createElement("li");if(t.d)li.className="done";if(isPin)li.classList.add("pinned");if(t===fresh){li.classList.add("pop");fresh=null;}
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!t.d;cb.setAttribute("aria-label","Tandai selesai: "+t.t);
     cb.onchange=function(){t.d=cb.checked;save();render();};
     var sp=document.createElement("span");sp.textContent=t.t;
+    var pb=document.createElement("button");pb.type="button";pb.className="pin"+(isPin?" on":"");pb.innerHTML=PIN;
+    pb.setAttribute("aria-pressed",isPin?"true":"false");
+    pb.setAttribute("aria-label",(isPin?"Lepas pin: ":"Pin supaya selalu tampil: ")+t.t);
+    pb.onclick=function(){
+      if(isPin){pins=pins.filter(function(k){return k!==t});tasks.unshift(t);}
+      else{tasks=tasks.filter(function(k){return k!==t});pins.unshift(t);}
+      fresh=t;save();render();
+    };
     var x=document.createElement("button");x.className="del";x.type="button";x.textContent="×";x.setAttribute("aria-label","Hapus: "+t.t);
-    x.onclick=function(){tasks=tasks.filter(function(k){return k!==t});save();render();};
-    li.appendChild(cb);li.appendChild(sp);li.appendChild(x);return li;
+    x.onclick=function(){if(isPin)pins=pins.filter(function(k){return k!==t});else tasks=tasks.filter(function(k){return k!==t});save();render();};
+    li.appendChild(cb);li.appendChild(sp);li.appendChild(pb);li.appendChild(x);return li;
   }
-  function head(txt){var h=document.createElement("li");h.className="grp";h.textContent=txt;return h;}
+  function head(txt,cls){var h=document.createElement("li");h.className="grp"+(cls?" "+cls:"");h.textContent=txt;return h;}
   function render(){
-    var total=tasks.length,doneN=tasks.filter(function(t){return t.d}).length,left=total-doneN;
+    var pa=pins.filter(function(t){return !t.d}),pd=pins.filter(function(t){return t.d});
+    var act=tasks.filter(function(t){return !t.d}),dn=tasks.filter(function(t){return t.d});
+    var total=tasks.length+pins.length,doneN=dn.length+pd.length,left=total-doneN;
     var pct=total?Math.round(doneN/total*100):0;
     $("bar").style.width=pct+"%";
     document.querySelector(".progress").setAttribute("aria-valuenow",pct);
@@ -245,19 +256,26 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
     $("count").textContent=total?(doneN+" dari "+total+" tugas selesai"):"Belum ada tugas";
     $("sTotal").textContent=total;$("sLeft").textContent=left;$("sDone").textContent=doneN;
     $("nAll").textContent=total;$("nActive").textContent=left;$("nDone").textContent=doneN;
-    var act=tasks.filter(function(t){return !t.d}),dn=tasks.filter(function(t){return t.d});
     list.innerHTML="";
+    var sp=filter==="active"?pa:filter==="done"?pd:pa.concat(pd);
     var shown=filter==="active"?act:filter==="done"?dn:act.concat(dn);
-    if(!shown.length){
+    if(!sp.length&&!shown.length){
       var e=document.createElement("li");e.className="empty";e.style.display="block";
       e.textContent=!total?"Tulis tugas pertama di kolom atas.":filter==="active"?"Semua tugas sudah selesai. Hebat!":"Belum ada tugas yang selesai.";
       list.appendChild(e);return;
     }
-    if(filter==="all"&&act.length&&dn.length){
-      list.appendChild(head("Belum selesai ("+act.length+")"));act.forEach(function(t){list.appendChild(row(t));});
-      list.appendChild(head("Selesai ("+dn.length+")"));dn.forEach(function(t){list.appendChild(row(t));});
-    }else{
-      shown.forEach(function(t){list.appendChild(row(t));});
+    if(sp.length){
+      list.appendChild(head("Urgent / di-pin ("+sp.length+")","pg"));
+      sp.forEach(function(t){list.appendChild(row(t,true));});
+    }
+    if(shown.length){
+      if(filter==="all"&&act.length&&dn.length){
+        list.appendChild(head("Belum selesai ("+act.length+")"));act.forEach(function(t){list.appendChild(row(t,false));});
+        list.appendChild(head("Selesai ("+dn.length+")"));dn.forEach(function(t){list.appendChild(row(t,false));});
+      }else{
+        if(sp.length)list.appendChild(head("Tugas tanggal ini ("+shown.length+")"));
+        shown.forEach(function(t){list.appendChild(row(t,false));});
+      }
     }
   }
   function add(){
@@ -273,7 +291,7 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
       render();
     };
   });
-  $("clear").onclick=function(){tasks=tasks.filter(function(t){return !t.d});save();render();};
+  $("clear").onclick=function(){tasks=tasks.filter(function(t){return !t.d});pins=pins.filter(function(t){return !t.d});save();render();};
   render();
 })();
 </script>
