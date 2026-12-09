@@ -202,6 +202,15 @@ ul li.pinned.done{background:linear-gradient(135deg,color-mix(in srgb,var(--acce
 ul li.pinned:hover{transform:translateY(-2px)}
 ul li.pinned::before{content:"";position:absolute;top:-10px;left:22px;width:46px;height:16px;border-radius:4px;background:repeating-linear-gradient(135deg,var(--accent) 0 6px,var(--cheek) 6px 12px);opacity:.85;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.08);pointer-events:none}
 ul li.pinned span{font-weight:600}
+.nav{color:var(--accent);font-weight:700}
+.weekRow{grid-template-columns:32px minmax(0,1fr) 32px}
+.weekRow .nav{font-size:2rem;width:32px}
+.cr{gap:8px}
+.cr .nav{width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);font-size:1.6rem;padding:0 0 3px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--cheek)}
+.todayBtn{width:42px;height:42px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:12px;font-size:1.05rem;font-weight:700;box-shadow:0 3px 0 var(--cheek)}
+.todayBtn{width:auto;min-width:62px;height:48px;padding:3px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.todayBtn small{font-size:.65rem;font-weight:600;letter-spacing:.02em}
+.todayBtn b{font-size:1.15rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -424,7 +433,7 @@ ul li.pinned span{font-weight:600}
       })();
     }
     try{$("monthBtn").textContent=(mOpen&&vm?vm.toLocaleDateString("id-ID",{month:"long",year:"numeric"}):c.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))+(mOpen?" \u25B4":" \u25BE");}catch(e){}
-    $("todayBtn").textContent=new Date().getDate();
+    $("todayBtn").innerHTML="<small>Hari ini</small><b>"+new Date().getDate()+"</b>";
   }
   $("prevW").onclick=function(){shift(-7);};
   $("nextW").onclick=function(){shift(7);};
