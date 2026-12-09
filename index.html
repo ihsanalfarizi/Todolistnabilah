@@ -211,6 +211,9 @@ ul li.pinned span{font-weight:600}
 .todayBtn{width:auto;min-width:62px;height:48px;padding:3px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .todayBtn small{font-size:.65rem;font-weight:600;letter-spacing:.02em}
 .todayBtn b{font-size:1.15rem;font-weight:700}
+.mjump{display:flex;gap:6px;margin:0 2px 8px}
+.mjump select{flex:1.4;min-width:0;min-height:42px;font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--accent);border-radius:99px;padding:6px 12px;color-scheme:light dark}
+.mjump select:last-child{flex:1}
 </style>
 </head>
 <body>
@@ -411,6 +414,7 @@ ul li.pinned span{font-weight:600}
     return items;
   }
   var DN=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+  var MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
   function pd(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
   function shift(n){var c=pd(cur);var k=iso(new Date(c.getFullYear(),c.getMonth(),c.getDate()+n));dp.value=k;go(k);}
   var mOpen=false,vm=null;
@@ -442,6 +446,15 @@ ul li.pinned span{font-weight:600}
     var y=vm.getFullYear(),m=vm.getMonth(),lead=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
     var rows=Math.ceil((lead+dim)/7);
     box.innerHTML="";
+    var jb=document.createElement("div");jb.className="mjump";
+    var ms=document.createElement("select"),ys=document.createElement("select");
+    ms.setAttribute("aria-label","Pilih bulan");ys.setAttribute("aria-label","Pilih tahun");
+    MN.forEach(function(n,i){var o=document.createElement("option");o.value=i;o.textContent=n;if(i===m)o.selected=true;ms.appendChild(o);});
+    var y0=Math.min(new Date().getFullYear()-2,y),y1=Math.max(new Date().getFullYear()+10,y);
+    for(var yy=y0;yy<=y1;yy++){var o2=document.createElement("option");o2.value=yy;o2.textContent=yy;if(yy===y)o2.selected=true;ys.appendChild(o2);}
+    function jump(){vm=new Date(+ys.value,+ms.value,1);renderWeek();renderMonth();}
+    ms.onchange=jump;ys.onchange=jump;
+    jb.appendChild(ms);jb.appendChild(ys);box.appendChild(jb);
     var g=document.createElement("div");g.className="mgrid";
     DN.forEach(function(n){var h=document.createElement("div");h.className="mh";h.textContent=n;g.appendChild(h);});
     for(var i=0;i<rows*7;i++){
