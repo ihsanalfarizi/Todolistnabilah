@@ -28,7 +28,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @keyframes twinkle{from{opacity:.55}to{opacity:1}}
 main{max-width:560px;margin:0 auto;padding:36px 20px 64px}
 .head{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:34px;text-align:center}
-h1{font-family:Pacifico,"Snell Roundhand",cursive;font-size:clamp(2.2rem,9.5vw,3.3rem);line-height:1.2;font-weight:400;color:var(--accent);margin:0;text-shadow:3px 0 0 var(--surface),-3px 0 0 var(--surface),0 3px 0 var(--surface),0 -3px 0 var(--surface),2px 2px 0 var(--surface),-2px -2px 0 var(--surface),2px -2px 0 var(--surface),-2px 2px 0 var(--surface),0 7px 0 var(--cheek)}
+h1{font-family:Pacifico,"Snell Roundhand",cursive;font-size:clamp(1.25rem,5.5vw,1.75rem);line-height:1.2;font-weight:400;color:var(--accent);margin:0;text-shadow:2px 0 0 var(--surface),-2px 0 0 var(--surface),0 2px 0 var(--surface),0 -2px 0 var(--surface),1px 1px 0 var(--surface),-1px -1px 0 var(--surface),1px -1px 0 var(--surface),-1px 1px 0 var(--surface),0 4px 0 var(--cheek)}
 .sub{font-family:Pacifico,cursive;color:var(--accent);margin:0 0 14px;text-align:center;font-size:1.1rem}
 .card{position:relative;background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(6px);border:3px solid var(--line);border-radius:36px;padding:46px 22px 24px;box-shadow:0 8px 0 var(--line),0 18px 40px rgba(238,108,154,.2)}
 .card::before{content:"";position:absolute;inset:8px;border:2px dashed var(--accent);border-radius:28px;opacity:.45;pointer-events:none}
@@ -93,7 +93,7 @@ main{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env
 @media (max-width:520px){
 main{padding:22px max(12px,env(safe-area-inset-left)) 44px max(12px,env(safe-area-inset-right))}
 .head{margin-bottom:28px}
-h1{font-size:clamp(2rem,10.5vw,2.7rem)}
+h1{font-size:clamp(1.25rem,5.5vw,1.75rem)}
 .card{padding:42px 14px 18px;border-radius:28px;box-shadow:0 6px 0 var(--line),0 12px 28px rgba(238,108,154,.2)}
 .card::before{inset:6px;border-radius:22px}
 .bow{width:68px;top:-24px}
@@ -131,7 +131,7 @@ li span{font-size:1rem}
 @media (max-width:520px){.logo{width:88px;height:88px}}
 @media (prefers-reduced-motion:reduce){.logo{animation:none}}
 .logo{width:160px;height:160px}
-h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
+h1{font-size:clamp(1.25rem,5.5vw,1.75rem)}
 @media (max-width:520px){.logo{width:136px;height:136px}h1{font-size:clamp(1.5rem,7.5vw,1.9rem)}}
 @media (max-width:760px){.f,.f.x,.f:nth-child(3n){display:block}.f{--k:.66;opacity:.85;border-width:3px}}
 @media (max-width:360px){.f{--k:.56}}
@@ -187,6 +187,12 @@ h1{font-size:clamp(1.6rem,6.5vw,2.1rem)}
 .pin svg{width:20px;height:20px;transform:rotate(-20deg)}
 .pin[aria-pressed="true"]{color:var(--accent);opacity:1}
 .pin:focus-visible{outline:3px solid var(--accent)}
+.wait{background:none;border:0;color:var(--muted);opacity:.55;padding:0;min-width:40px;min-height:44px;margin:-6px 0;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;flex:none}
+.wait svg{width:22px;height:22px}
+.wait[aria-pressed="true"]{color:var(--accent);opacity:1}
+.wait:focus-visible{outline:3px solid var(--accent)}
+ul li.waiting{border-style:dashed;border-color:var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--b2) 60%,var(--surface)),var(--surface) 75%)}
+ul li.waiting.done{background:var(--cream)}
 li span .sd,li .sd{display:block;font-size:.8rem;color:var(--muted);line-height:1.3}
 li.done .sd{text-decoration:none}
 .cd{flex:none;font-weight:700;font-size:1.15rem;white-space:nowrap;color:var(--ink)}
@@ -300,8 +306,8 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
 </div>
 <main>
   <div class="head">
-    <img class="logo" src="images/icon-384.png" alt="Logo To Do List Nabilah" width="160" height="160">
     <h1>To do list Nabilah</h1>
+    <img class="logo" src="images/icon-384.png" alt="Logo To Do List Nabilah" width="160" height="160">
   </div>
   <section class="card">
   <svg class="bow" viewBox="0 0 80 46" aria-hidden="true"><path d="M40 23C30 4 8 2 6 14c-2 13 20 15 34 9z" fill="var(--accent)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 23C50 4 72 2 74 14c2 13-20 15-34 9z" fill="var(--accent)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 23c-7 7-11 15-13 21 6-1 10-4 13-9zM40 23c7 7 11 15 13 21-6-1-10-4-13-9z" fill="var(--cheek)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="23" r="6.5" fill="var(--cheek)" stroke="currentColor" stroke-width="2.5"/></svg>
@@ -338,6 +344,7 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
   <div class="foot">
     <div class="alatBar">
       <button type="button" class="alatBtn" id="alatBtn" aria-expanded="false" aria-controls="alatPanel">&#129520; Alat-alat <span id="alatCaret" aria-hidden="true">&#9662;</span></button>
+      <button type="button" class="alatBtn" id="waitBtn" aria-expanded="false" aria-controls="waitPanel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 11h6M4 16h4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5V16l1.8 1.2"/></svg> Waiting list <span id="waitCaret" aria-hidden="true">&#9662;</span></button>
       <div class="alatPanel" id="alatPanel" hidden>
         <p class="alatHint">Isi judul &amp; tanggal dulu, lalu buat daftarnya. Daftar masuk ke list pada tanggal itu, dan alat-alatnya ditambah di dalam daftar tersebut.</p>
         <div class="alatMeta">
@@ -345,6 +352,13 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
           <input type="date" id="alatDate" aria-label="Tanggal alat">
         </div>
         <button class="btn alatMake" id="alatMake" type="button">Buat daftar &#9825;</button>
+      </div>
+      <div class="alatPanel" id="waitPanel" hidden>
+        <p class="alatHint">Tulis tugas yang tidak terikat tanggal, jadi bebas dikerjakan kapan saja.</p>
+        <div class="alatMeta" style="grid-template-columns:minmax(0,1fr)">
+          <input type="text" id="waitIn" placeholder="Tugas waiting list" maxlength="140" aria-label="Tugas waiting list">
+        </div>
+        <button class="btn alatMake" id="waitMake" type="button">Tambah ke waiting list &#9825;</button>
       </div>
     </div>
     <button class="clear" type="button" id="clear">Hapus yang selesai</button>
@@ -366,6 +380,15 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
   try{var raw=localStorage.getItem(KEY);if(raw){store=JSON.parse(raw)||{};}}catch(e){store={};}
   if(typeof store!=="object"||store===null)store={};
   if(Array.isArray(store)){var old=store;store={};store[today]=old;}
+  var WK="__wait";
+  if(!Array.isArray(store[WK]))store[WK]=[];
+  Object.keys(store).forEach(function(k){
+    if(k===WK||!Array.isArray(store[k]))return;
+    var keep=[];
+    store[k].forEach(function(t){if(t&&t.w){t.p=false;store[WK].push(t);}else keep.push(t);});
+    store[k]=keep;
+  });
+  function take(arr,t){var i=arr.indexOf(t);if(i>-1)arr.splice(i,1);}
   function load(){var a=store[cur];if(!Array.isArray(a))a=[];store[cur]=a;tasks=a;}
   load();
   var $=function(id){return document.getElementById(id)};
@@ -399,7 +422,7 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
   label();
   function row(t,ok,pv){
     ok=ok||cur;
-    var li=document.createElement("li");if(t.d)li.className="done";if(t===fresh){li.classList.add("pop");fresh=null;}if(t.p)li.classList.add("pinned");
+    var li=document.createElement("li");if(t.d)li.className="done";if(t===fresh){li.classList.add("pop");fresh=null;}if(t.p)li.classList.add("pinned");if(t.w)li.classList.add("waiting");
     var cb=document.createElement("input");cb.type="checkbox";cb.checked=t.d;cb.setAttribute("aria-label","Tandai selesai: "+t.t);
     cb.onchange=function(){t.d=cb.checked;save();render();};
     var sp=document.createElement("span");
@@ -419,7 +442,14 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
     var pn=document.createElement("button");pn.className="pin";pn.type="button";
     pn.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 2.5l7 7-1.6.9-3.9 3.9.6 4.2-1.6 1.6-4-4-5.7 5.7-1.3-1.3 5.7-5.7-4-4 1.6-1.6 4.2.6 3.9-3.9z"/></svg>';
     pn.setAttribute("aria-pressed",t.p?"true":"false");pn.setAttribute("aria-label",(t.p?"Lepas pin: ":"Pin: ")+t.t);
-    pn.onclick=function(){t.p=!t.p;save();render();};
+    pn.onclick=function(){
+      if(ok===WK){take(store[WK],t);t.w=false;t.p=true;store[cur].unshift(t);tasks=store[cur];}
+      else{t.p=!t.p;}
+      save();render();};
+    var wt=document.createElement("button");wt.className="wait";wt.type="button";
+    wt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 11h6M4 16h4"/><circle cx="17" cy="16" r="5"/><path d="M17 13.5V16l1.8 1.2"/></svg>';
+    wt.setAttribute("aria-pressed",t.w?"true":"false");wt.setAttribute("aria-label","Hapus dari waiting list: "+t.t);
+    wt.onclick=function(){x.onclick();};
     li.appendChild(cb);li.appendChild(sp);
     if(pv){
       var n=countdown(t,ok),cd=document.createElement("b");cd.className="cd"+(n===0?" dday":"");
@@ -427,14 +457,14 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
       cd.setAttribute("aria-label",n===0?"hari ini":n>0?n+" hari lagi":(-n)+" hari yang lalu");
       li.appendChild(cd);
     }
-    li.appendChild(pn);li.appendChild(x);
+    if(ok===WK)li.appendChild(wt);else if(countdown(t,ok)>=0)li.appendChild(pn);li.appendChild(x);
     if(Array.isArray(t.items)){
       var tg=document.createElement("button");tg.type="button";tg.className="tg";
       tg.innerHTML=t.c?"&#9656; Show":"&#9662; Hide";
       tg.setAttribute("aria-expanded",t.c?"false":"true");
       tg.setAttribute("aria-label",(t.c?"Tampilkan":"Sembunyikan")+" alat: "+t.t);
       tg.onclick=function(){t.c=!t.c;save();render();};
-      li.insertBefore(tg,pn);
+      li.insertBefore(tg,ok===WK?wt:(pn.parentNode===li?pn:x));
       if(!t.c){
       li.classList.add("box");
       var bx=document.createElement("div");bx.className="items";
@@ -526,6 +556,9 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
     });
     return items;
   }
+  function waitingAll(){
+    return (store[WK]||[]).map(function(t){return {t:t,k:WK};}).sort(function(a,b){return (a.t.d?1:0)-(b.t.d?1:0);});
+  }
   var DN=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
   function pd(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
   function shift(n){var c=pd(cur);var k=iso(new Date(c.getFullYear(),c.getMonth(),c.getDate()+n));dp.value=k;go(k);}
@@ -601,7 +634,23 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
   var focusT=null;
   function adate(){return $("alatDate").value||cur;}
   $("alatDate").value=cur;
+  function setWait(o){
+    $("waitPanel").hidden=!o;
+    $("waitBtn").setAttribute("aria-expanded",o?"true":"false");
+    $("waitCaret").innerHTML=o?"&#9652;":"&#9662;";
+    if(o){try{$("waitPanel").scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}}
+  }
+  $("waitBtn").onclick=function(){var o=$("waitPanel").hidden;if(o)setPanel(false);setWait(o);};
+  function makeWait(){
+    var inp=$("waitIn"),v=inp.value.trim();if(!v){inp.focus();return;}
+    var o={t:v,d:false,w:true};store[WK].unshift(o);inp.value="";
+    if(filter==="done"){filter="all";document.querySelectorAll(".stats .stat").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f==="all"?"true":"false");});}
+    fresh=o;setWait(false);save();render();
+  }
+  $("waitMake").onclick=makeWait;
+  $("waitIn").addEventListener("keydown",function(e){if(e.key==="Enter")makeWait();});
   function setPanel(o){
+    if(o)setWait(false);
     $("alatPanel").hidden=!o;
     $("alatBtn").setAttribute("aria-expanded",o?"true":"false");
     $("alatCaret").innerHTML=o?"&#9652;":"&#9662;";
@@ -620,7 +669,16 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
   }
   $("alatMake").onclick=makeList;
   $("alatJudul").addEventListener("keydown",function(e){if(e.key==="Enter")makeList();});
+  function unpinExpired(){
+    var ch=false;
+    Object.keys(store).forEach(function(k){
+      var a=store[k];if(k===WK||!Array.isArray(a))return;
+      a.forEach(function(t){if(t.p&&countdown(t,k)<0){t.p=false;ch=true;}});
+    });
+    if(ch)saveLocal();
+  }
   function render(){
+    unpinExpired();
     renderWeek();renderMonth();
     var total=tasks.length,doneN=tasks.filter(function(t){return t.d}).length,left=total-doneN;
     var pct=total?Math.round(doneN/total*100):0;
@@ -629,11 +687,12 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
     $("pct").textContent=pct+"%";
     $("count").textContent=total?(doneN+" dari "+total+" tugas selesai"):"Belum ada tugas";
     $("nAll").textContent=total;$("nActive").textContent=left;$("nDone").textContent=doneN;
-    var act=tasks.filter(function(t){return !t.d&&!t.p}),dn=tasks.filter(function(t){return t.d&&!t.p});
+    var act=tasks.filter(function(t){return !t.d&&!t.p&&!t.w}),dn=tasks.filter(function(t){return t.d&&!t.p&&!t.w});
     var pv=pinnedAll().filter(function(x){return filter==="active"?!x.t.d:filter==="done"?!!x.t.d:true;});
+    var wv=waitingAll().filter(function(x){return filter==="active"?!x.t.d:filter==="done"?!!x.t.d:true;});
     list.innerHTML="";
     var shown=filter==="active"?act:filter==="done"?dn:act.concat(dn);
-    if(!pv.length&&!shown.length){
+    if(!pv.length&&!wv.length&&!shown.length){
       var e=document.createElement("li");e.className="empty";e.style.display="block";
       e.textContent=!total?"Tulis tugas pertama di kolom atas.":filter==="active"?"Semua tugas sudah selesai. Hebat!":"Belum ada tugas yang selesai.";
       list.appendChild(e);return;
@@ -642,11 +701,15 @@ li .items .itCols input[type=checkbox]::after{font-size:13px}
       list.appendChild(head("Di-pin ("+pv.length+")"));
       pv.forEach(function(x){list.appendChild(row(x.t,x.k,true));});
     }
+    if(wv.length){
+      list.appendChild(head("Waiting list ("+wv.length+")"));
+      wv.forEach(function(x){list.appendChild(row(x.t,x.k,false));});
+    }
     if(filter==="all"&&act.length&&dn.length){
       list.appendChild(head("Belum selesai ("+act.length+")"));act.forEach(function(t){list.appendChild(row(t));});
       list.appendChild(head("Selesai ("+dn.length+")"));dn.forEach(function(t){list.appendChild(row(t));});
     }else{
-      if(pv.length&&shown.length)list.appendChild(head("Tugas tanggal ini ("+shown.length+")"));
+      if((pv.length||wv.length)&&shown.length)list.appendChild(head("Tugas tanggal ini ("+shown.length+")"));
       shown.forEach(function(t){list.appendChild(row(t));});
     }
   }
